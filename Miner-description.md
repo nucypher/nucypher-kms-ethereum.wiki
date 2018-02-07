@@ -2,12 +2,9 @@ In order to become a participant of the network, a miner should lock tokens in t
 For that, the miner allows the [mining] contract to do a transaction using token's contract [ERC20 contracts allow to delegrate access to another address].
 After that, the miner transfers some quantity of tokens (method `deposit`), locking them at the same time.
 
-Чтобы стать учатсником сити майнер должен заблокировать токены в контракте Escrow. 
-Для этого майнер разрешает контракту выполнить перевод с использованием контракта токена.
-После переводит на счет некоторое колиество токенов (метод deposit) одновременно с этим блокируя их.
+When blocking tokens, the miner sets thee maximum number of periods he can unlock the tokens in, but it should be no less than some minimal unblocking time (30 periods).
+In order to unblock tokens, the miner should start unblocking (`switchLock`), and also to be active during the time of unblocking.
 
-При блокировке токенов майнер указывает за какой максимальный период он сможет разблокировать токены, но не меньше минимального периода разблокировке (30 периодов). 
-Чтобы разблокировать средства в первую очередь майнер должен начать разблокировку (switchLock), а также должен быть активен на время разблокировки токенов.
 Для подтверждения активности каждый период майнеру следует вызывать confirmActivity, в процессе которого регистрируется активность на следующий период.
 Также метод confirmActivity вызывается каждый раз, когда вызывается метод deposit или lock.
 За каждый подтвержденный период майнер получает награду. Для этого после прошествия периода активности майнер должен вызвать метод mint, который рассчитает и перечислит токены на счет майнера. Вознаграждение зависит от доли заблокированных токенов за рассчетный период (учитываются только подтвердившие активность). Также награда зависит от количество периодов, за которое может быть разблокированы токены майнера: если токены могут быть разблокированы за пол года, то коэффициент будет равен 1,5. Минимальный коэффициент 1 (когда на следующий период за рассчетным токены будут разблокирвоаны, а макисмальный 2, при времени разблокировки в 1 год и более.

@@ -1,6 +1,6 @@
-In order to become a participant of the network, a miner should lock tokens in the contract @Escrow@.
+In order to become a participant of the network, a miner should lock tokens in the contract `Escrow`.
 For that, the miner allows the [mining] contract to do a transaction using token's contract [ERC20 contracts allow to delegrate access to another address].
-After that, the miner transfers some quantity of tokens (method @deposit@), locking them at the same time.
+After that, the miner transfers some quantity of tokens (method `deposit`), locking them at the same time.
 
 Чтобы стать учатсником сити майнер должен заблокировать токены в контракте Escrow. 
 Для этого майнер разрешает контракту выполнить перевод с использованием контракта токена.

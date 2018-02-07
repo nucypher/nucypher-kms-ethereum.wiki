@@ -15,6 +15,7 @@ Also, the reward dpenends on the number of periods in which the tokens will be u
 if the tokens can be unlocked in half a year, the coefficient is 1.5.
 Minimal coefficient is 1 (when tokens will get unlocked in the next period), and maximum is 2 (when the time is 1 year or more).
 
-Вызывать mint каждый период не строго обязательно - максимальное количество периодов без получения награды равно 10. Но для получения максимальной награды рекомендуется вызывать mint, т.к. каждый период происходит уменьшение вознаграждения в зависимости от выплоченных наград, при этом порядок вызова mint среди майнеров за один период не имеет значения.
-Также майнер получает вознаграждение за размещенные политики. Рассчет награды идет автоматически в каждый вызов mint.
-Для того чтобы вывести награду майнеру необходимо вызвать метод withdraw контракта PolicyManager
+Calling `mint` every period isn't strictly necessary - maximum number of periods without getting a reward is 10.
+But in order to get a maximum reward, it's recommended to call `mint` because the reward is reduced every period depending on already executed rewards; the order of calling `mint` by miners (e.g. who calls first, second etc) doesn't matter.
+Also the miner gets rewards for policies deployed. Computation of the reward happens every time `mint` is called. Computation of the reward happens with every `mint`.
+In order to take the reward, miner needs to call method `withdraw` of the contract `PolicyManager`

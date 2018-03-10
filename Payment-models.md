@@ -19,6 +19,21 @@ Currently, each Alice pre-deposits her funds for each payment period which cover
 Any other Alice adds to exactly the same data structure, so Ursula doesn't spend more gas when she gets rewards from more Alices.
 However, this cycle makes deployment of a new policy prohibitively expensive, having the gas usage proportional to `_numberOfPeriods`.
 
+### Making it more scalable
 
+To fix that, we could just have a data structure which contains _increments_ (or decrements) of Ursula's daily rewards. E.g. (it's pseudo-code not using safemath!):
+```
+node.rewardDelta[policy.startPeriod] += feeByperiod;
+node.rewardDelta[policy.lastPeriod] -= feeByperiod;  // could be negative!
+```
+When Alice revokes access, she should modify the data structure accordingly.
+For Ursula to get these rewards, we need her to cycle through all "missed" periods (if any) to update the daily reward:
+```
+for (uint256 i = node.lastMinedPeriod; i <= currentPeriod; i++) {
+    node.rewardRate += node.rewardDelta[i];
+}
+node.lastMinedPeriod = currentPeriod;
+node.reward += node.rewardRate;
+```
 
 ## Alice holds NU to use the policy

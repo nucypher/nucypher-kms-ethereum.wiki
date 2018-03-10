@@ -17,6 +17,8 @@ Currently, each Alice pre-deposits her funds for each payment period which cover
         }
 ```
 Any other Alice adds to exactly the same data structure, so Ursula doesn't spend more gas when she gets rewards from more Alices.
-However, this cycle makes deployment of a new policy prohibitively expensive.
+However, this cycle makes deployment of a new policy prohibitively expensive, having the gas usage proportional to `_numberOfPeriods`.
+
+
 
 ## Alice holds NU to use the policy

@@ -10,4 +10,13 @@ Ursula gets her reward (from all Alices!) from each day she mines and confirms a
 
 This process is implemented in [PolicyManager](https://github.com/nucypher/nucypher-kms-ethereum/blob/master/nkms_eth/project/contracts/PolicyManager.sol) smart contract.
 
+Currently, each Alice pre-deposits her funds for each payment period which covers the time while policy is active. Each payment period is approximately 1 day:
+```
+        for (uint256 i = policy.startPeriod; i <= policy.lastPeriod; i++) {
+            node.rewardByPeriod[i] = node.rewardByPeriod[i].add(feeByPeriod);
+        }
+```
+Any other Alice adds to exactly the same data structure, so Ursula doesn't spend more gas when she gets rewards from more Alices.
+However, this cycle makes deployment of a new policy prohibitively expensive.
+
 ## Alice holds NU to use the policy

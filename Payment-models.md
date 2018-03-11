@@ -36,4 +36,37 @@ node.lastMinedPeriod = currentPeriod;
 node.reward += node.rewardRate;
 ```
 
-## Alice holds NU to use the policy
+## Alice holds NU to use the policy (bus pass model)
+
+In this model, Alice needs to hold the coins to have access to certain `rate` by each Ursula (expressed in re-encryptions per second.
+When Alice creates the policy, she tells the relavant nodes the Ethereum address they need to be tracking (and also she needs to prove that she owns the key
+for this address). This doesn't have to necessarily happen on chain:
+```
+alice.create_policy(..., deposit_addr, deposit_addr_signature)
+# signed by the same key as used to create deposit_addr
+```
+If this transaction happens on chain, however, the signature is paid automatically.
+
+The actual `rate` should be proportional to both how many coins Alice holds:
+```
+rate = total_rate_capacity * alice_deposit / (supply - total_stake)
+```
+Here, `supply - total_stake` is the amount of NU tokens which can in principle be used by different Alices.
+The `total_rate_capacity` is number re-encryptions per second the whole network can do.
+The `rate` is the throttling which an Ursula should apply for re-encryption requests for a policy created by this Alice.
+
+Alice's tokens in `deposit_addr` are not locked, so Alice can transfer tokens out (and, hence, reduce her rate) at any time.
+
+### Estimating profitability in staking model
+
+Fundamentally, in this model Alice pays by being diluted by Ursulas.
+So, the inflation should be high enough to make serving Alices economical for Ursulas.
+Imagine that Ursula uses a smallest, two-core AWS instance with guaranteed performance: [c5.large](https://aws.amazon.com/ec2/pricing/on-demand/):
+it costs about $2/day, and it can do approximately 100 millions verifyable re-encryptions per day for that price.
+So, price per re-encryption is approximetely `re_price = 2e-8` dollars.
+
+Let's imagine (for the sake of an estimation) that there are 50k equal nodes in the network, and each one is as performant as that AWS node.
+Then the total network's `total_rate_capacity` is 5 trillion re-encryptions per day, or 60 million re-encryptions per second.
+Let's imagine that `total_stake = 0.6 * supply`, and daily inflation is `inflation`. Then Ursula "gets paid" daily:
+
+...(thinking further)...

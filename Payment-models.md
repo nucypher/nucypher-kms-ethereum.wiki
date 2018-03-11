@@ -74,12 +74,18 @@ Daily reward to all Ursulas:
 ```
 daily_reward = inflation * (supply / total_stake - 1) * supply
 ```
-Reward from one particular Alice, assumming that all the coins which are not staked belong to Alices:
+Reward from one particular Alice, assuming that all the coins which are not staked belong to Alices:
 ```
 reward_alice = daily_reward * alice_deposit / (supply - total_stake)
 ```
-This all should pay for the re-encryption services which alice wants to do. Suppose Alice wants to do `requested_performance` per day.
+This all should pay for the re-encryption services which Alice wants to do. Suppose Alice wants to do `requested_performance` per day.
 Then to be marginally profitable:
 ```
 reward_alice * nu_price = requested_performance * re_price
 ```
+Which turns into:
+```
+alice_deposit * nu_price = requested_performance * re_price * total_stake / (supply * inflation)
+```
+So, for example, when the inflation is `0.1%` per day and `total_stake = 0.6 * supply`, to do 1 re-encryption per second non-stop, Alice needs to hold $1 worth
+of NU tokens.

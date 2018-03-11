@@ -67,6 +67,19 @@ So, price per re-encryption is approximetely `re_price = 2e-8` dollars.
 
 Let's imagine (for the sake of an estimation) that there are 50k equal nodes in the network, and each one is as performant as that AWS node.
 Then the total network's `total_rate_capacity` is 5 trillion re-encryptions per day, or 60 million re-encryptions per second.
-Let's imagine that `total_stake = 0.6 * supply`, and daily inflation is `inflation`. Then Ursula "gets paid" daily:
+Let's imagine that `total_stake = 0.6 * supply`, and daily inflation is `inflation`.
 
-...(thinking further)...
+In this payment model we should consider the system as a whole, where the whole system is all Ursulas together.
+Daily reward to all Ursulas:
+```
+daily_reward = inflation * (supply / total_stake - 1) * supply
+```
+Reward from one particular Alice, assumming that all the coins which are not staked belong to Alices:
+```
+reward_alice = daily_reward * alice_deposit / (supply - total_stake)
+```
+This all should pay for the re-encryption services which alice wants to do. Suppose Alice wants to do `requested_performance` per day.
+Then to be marginally profitable:
+```
+reward_alice * nu_price = requested_performance * re_price
+```
